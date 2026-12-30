@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSP Wizards | The Churn Audit</title>
+<!-- PROTOTYPE, Dec 30, 2026. Not published. Not sent to anyone. -->
+<style>
+  :root{--navy:#0b1f3a;--navy2:#17345e;--ink:#1b2333;--muted:#5a667a;--line:#dde3ec;--bg:#f4f6fa;--white:#fff;--accent:#f5a623;--accent-d:#d98a00}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  /* top bar */
+  .top{background:var(--navy);color:#fff}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .mark{font-weight:800;font-size:20px;letter-spacing:.3px;text-decoration:none;color:#fff}
+  .mark span{color:var(--accent)}
+  .top .btn{padding:9px 16px;font-size:15px}
+  /* buttons */
+  .btn{display:inline-block;background:var(--accent);color:var(--navy);font-weight:700;text-decoration:none;border-radius:8px;padding:14px 26px;font-size:17px;border:0;cursor:pointer;transition:background .15s}
+  .btn:hover,.btn:focus{background:var(--accent-d)}
+  /* hero */
+  .hero{background:var(--navy);color:#fff;padding:70px 0 84px}
+  .hero h1{font-size:44px;line-height:1.15;margin:0 0 18px;max-width:760px}
+  .hero p.sub{font-size:20px;opacity:.9;max-width:680px;margin:0 0 30px}
+  .hero .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+  .hero .fact{background:var(--navy2);border-radius:10px;padding:14px 18px;font-size:15.5px;max-width:330px}
+  .hero .fact b{color:var(--accent);display:block;font-size:22px}
+  /* sections */
+  section{padding:68px 0}
+  section.alt{background:var(--bg)}
+  h2{font-size:32px;line-height:1.2;color:var(--navy);margin:0 0 10px}
+  .lede{color:var(--muted);font-size:18px;max-width:700px;margin:0 0 32px}
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:1fr 1fr}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+  .card h3{margin:0 0 8px;color:var(--navy);font-size:20px}
+  .card p{margin:0;color:var(--ink)}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--accent);font-weight:800;margin-bottom:12px}
+  /* calculator */
+  .calc{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+  label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px;color:var(--navy)}
+  label:first-child{margin-top:0}
+  input[type=number]{width:100%;padding:11px 12px;font-size:17px;border:1px solid #c5cedb;border-radius:8px;font-family:inherit}
+  input[type=number]:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  input[type=number]:disabled{background:#eef1f6;color:#9aa4b4}
+  .check{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;margin-top:8px;color:var(--ink)}
+  .check input{width:18px;height:18px;accent-color:var(--navy)}
+  .hint{font-size:13.5px;color:var(--muted);margin-top:6px}
+  .outs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .out .l{font-size:14px;color:var(--muted);font-weight:600}
+  .out .v{font-size:30px;font-weight:800;color:var(--navy);line-height:1.2;margin-top:4px}
+  .out .s{font-size:13.5px;color:var(--muted);margin-top:4px}
+  .out.hl{background:var(--navy);border-color:var(--navy)}
+  .out.hl .l,.out.hl .s{color:#c9d3e3}
+  .out.hl .v{color:var(--accent)}
+  .calc-cta{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+  .calc-cta p{margin:0;color:var(--muted);font-size:15px}
+  /* who it's for */
+  ul.ticks{list-style:none;padding:0;margin:0}
+  ul.ticks li{padding:8px 0 8px 32px;position:relative}
+  ul.ticks li:before{content:"";position:absolute;left:4px;top:15px;width:14px;height:8px;border-left:3px solid var(--accent-d);border-bottom:3px solid var(--accent-d);transform:rotate(-45deg)}
+  .band{font-size:28px;font-weight:800;color:var(--navy)}
+  /* why us */
+  .pill{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:600;margin:0 8px 8px 0}
+  .credit{font-size:14.5px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+  .credit p{margin:4px 0}
+  .credit b{color:var(--ink);font-weight:600}
+  /* objections */
+  .obj{border-left:4px solid var(--accent);background:#fff;border-radius:0 12px 12px 0;padding:20px 22px;margin-bottom:14px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .obj h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+  .obj p{margin:0}
+  /* final cta */
+  .final{background:var(--navy);color:#fff;text-align:center;padding:76px 0}
+  .final h2{color:#fff}
+  .final p{font-size:19px;opacity:.9;max-width:620px;margin:0 auto 28px}
+  footer{background:#071529;color:#aab6c8;font-size:14px;padding:26px 0;text-align:center}
+  @media (max-width:860px){
+    .g3,.g2,.calc{grid-template-columns:1fr}
+    .hero h1{font-size:34px}
+    .hero p.sub{font-size:18px}
+    h2{font-size:27px}
+  }
+  @media (max-width:520px){
+    .outs{grid-template-columns:1fr}
+    .top .btn{display:none}
+    .hero{padding:52px 0 60px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">MSP <span>Wizards</span></a>
+    <!-- Booking link is a placeholder. The real booking link gets set later. -->
+    <a class="btn" href="#book">Book your Churn Audit</a>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <h1>You probably win 6 clients a year and lose 5.</h1>
+    <p class="sub">That is net one. The Churn Audit shows you which clients are at risk right now and gives you a 90-day plan to keep them.</p>
+    <!-- Booking link is a placeholder. The real booking link gets set later. -->
+    <a class="btn" href="#book">Book your Churn Audit</a>
+    <div class="facts">
+      <div class="fact"><b>$27K to $32K</b>What you spend to win one new client. What do you spend to keep one?</div>
+      <div class="fact"><b>5% a year</b>What the average MSP loses. Many lose 7% to 8% or more.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CALCULATOR (same math as the White Glove dashboard prototype) -->
+<section class="alt" id="calculator">
+  <div class="wrap">
+    <h2>What churn costs you</h2>
+    <p class="lede">Put in your own numbers. It takes a minute and nothing is saved or sent.</p>
+    <div class="calc">
+      <div class="card">
+        <label for="cl">Number of clients</label>
+        <input id="cl" type="number" value="100" min="1" step="1" inputmode="numeric">
+        <label for="ch">Clients lost a year (%)</label>
+        <input id="ch" type="number" value="5" min="0" step="0.5" inputmode="decimal">
+        <label for="mrr">Average MRR per client ($)</label>
+        <input id="mrr" type="number" value="5000" min="0" step="500" inputmode="numeric">
+        <label for="pr">Project revenue on top of MRR (%)</label>
+        <input id="pr" type="number" value="20" min="0" step="5" inputmode="numeric">
+        <label for="lt">Average client lifetime (years)</label>
+        <input id="lt" type="number" value="7.5" min="0.5" step="0.5" inputmode="decimal" disabled>
+        <label class="check"><input id="ltna" type="checkbox" checked> I don't know</label>
+        <p class="hint" id="lthint">No problem. Most owners have never worked it out. We estimate it from your churn.</p>
+      </div>
+      <div>
+        <div class="outs">
+          <div class="out"><div class="l">Clients lost a year</div><div class="v" id="o1">5</div><div class="s">at your churn</div></div>
+          <div class="out"><div class="l">Revenue lost a year</div><div class="v" id="o2">$360,000</div><div class="s">MRR plus projects</div></div>
+          <div class="out hl"><div class="l">Save 1 more client a year</div><div class="v" id="o3">$360,000</div><div class="s">more annual revenue by year 5</div></div>
+          <div class="out hl"><div class="l">Save 2 more clients a year</div><div class="v" id="o4">$720,000</div><div class="s">more annual revenue by year 5</div></div>
+          <div class="out"><div class="l">One client is worth</div><div class="v" id="o5">$72,000</div><div class="s">a year, with projects</div></div>
+          <div class="out"><div class="l">Lifetime value of one client</div><div class="v" id="o6">$1,440,000</div><div class="s" id="o6s">over about 20 years, estimated from your churn</div></div>
+        </div>
+        <div class="calc-cta">
+          <!-- Booking link is a placeholder. The real booking link gets set later. -->
+          <a class="btn" href="#book">Book your Churn Audit</a>
+          <p>The Churn Audit runs this math on your real client list.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WHAT THE CHURN AUDIT IS -->
+<section>
+  <div class="wrap">
+    <h2>What the Churn Audit is</h2>
+    <p class="lede">Three steps. You get names, dollars and a plan. Not a report that sits in a drawer.</p>
+    <div class="grid g3">
+      <div class="card"><div class="num">1</div><h3>Share your client list</h3><p>Clients, MRR, projects and the last time someone really talked to each one. A spreadsheet is fine.</p></div>
+      <div class="card"><div class="num">2</div><h3>We run the retention math</h3><p>We score every client and show you who is at risk and what each one is worth to you.</p></div>
+      <div class="card"><div class="num">3</div><h3>You get a 90-day plan</h3><p>Your at-risk clients and the steps to keep each one, week by week. Your team can start on day one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. WHO IT'S FOR -->
+<section class="alt">
+  <div class="wrap">
+    <div class="grid g2">
+      <div>
+        <h2>Who it's for</h2>
+        <p class="band">MSPs with about $3M to $20M in revenue</p>
+        <p class="lede" style="margin-top:10px">Owners who have built a real client base and want to keep it.</p>
+      </div>
+      <div class="card">
+        <ul class="ticks">
+          <li>You keep paying for sales and marketing and still net about one client a year.</li>
+          <li>You have never worked out what one client is worth over its lifetime.</li>
+          <li>You care about what your business is worth, whether you plan to sell or not.</li>
+          <li>You want to fix the house before you pour more leads into it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WHY US -->
+<section>
+  <div class="wrap">
+    <h2>Why us</h2>
+    <p class="lede">We have sat in your chair. Michael owned and ran an MSP. He knows what it feels like when a good client leaves.</p>
+    <div>
+      <span class="pill">Built by a former MSP owner</span>
+      <span class="pill">Raving Fans</span>
+      <span class="pill">Humans first, AI second</span>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><h3>Raving Fans</h3><p>Clients who stay are clients who feel known. The plan is built around that.</p></div>
+      <div class="card"><h3>Empowered techs</h3><p>Your techs fix things on the spot and get paid for keeping clients.</p></div>
+      <div class="card"><h3>Humans first</h3><p>AI helps with the math. People keep the clients.</p></div>
+    </div>
+    <div class="credit">
+      <p><b>Michael Glasser</b>. Former MSP owner. Built the retention method.</p>
+      <p><b>Anthony Lobosco</b>. Founder of LoboAI. Builds sales systems for MSPs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. OBJECTIONS -->
+<section class="alt">
+  <div class="wrap">
+    <h2>What owners ask us</h2>
+    <p class="lede">The three things we hear most.</p>
+    <div class="obj"><h3>"I already have a peer group for this."</h3><p>I hear that all the time and totally understand. A peer group is great for ideas. The Churn Audit works on your own client list and gives you names and a plan.</p></div>
+    <div class="obj"><h3>"We already use a QBR or reporting tool."</h3><p>I hear that all the time and totally understand. Those tools show you data. The Churn Audit tells you which clients are at risk and what to do about each one in the next 90 days.</p></div>
+    <div class="obj"><h3>"We can't afford another vendor right now."</h3><p>I hear that all the time and totally understand. Look at the revenue lost number above. Keeping one client you would have lost can cover the audit many times over.</p></div>
+  </div>
+</section>
+
+<!-- 7. FINAL CTA -->
+<section class="final" id="book">
+  <div class="wrap">
+    <h2>Find out who is about to leave</h2>
+    <p>Book your Churn Audit. Get your at-risk clients and a 90-day plan to keep them.</p>
+    <!-- Booking link is a placeholder. The real booking link gets set later. -->
+    <a class="btn" href="#book">Book your Churn Audit</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">MSP Wizards, built by Michael Glasser and Anthony Lobosco</div>
+</footer>
+
+<script>
+/* Retention math reused from "PROTOTYPE - White Glove dashboard.html" (Michael Glasser, Dec 28):
+   one client a year = MRR x 12 x (1 + project %). Clients lost = clients x churn %.
+   Save N more clients a year for 5 years = 5N more clients = 5N x one client a year in annual revenue.
+   Lifetime value = one client a year x lifetime years. "I don't know" estimates lifetime as 1 / churn. */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var fmt=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var yrs=function(n){return (Math.round(n*10)/10).toLocaleString('en-US')};
+  function run(){
+    var cl=Math.max(+$('cl').value||0,0), ch=Math.max(+$('ch').value||0,0),
+        mrr=Math.max(+$('mrr').value||0,0), pr=Math.max(+$('pr').value||0,0);
+    var na=$('ltna').checked;
+    $('lt').disabled=na;
+    $('lthint').style.display=na?'block':'none';
+    var perClient=mrr*12*(1+pr/100);
+    var lost=cl*ch/100;
+    $('o1').textContent=yrs(lost);
+    $('o2').textContent=fmt(lost*perClient);
+    $('o3').textContent=fmt(perClient*5);
+    $('o4').textContent=fmt(perClient*10);
+    $('o5').textContent=fmt(perClient);
+    var life, note;
+    if(na){
+      if(ch>0){life=100/ch; note='over about '+yrs(life)+' years, estimated from your churn';}
+      else{life=0; note='add your churn to estimate it';}
+    }else{
+      life=Math.max(+$('lt').value||0,0); note='over '+yrs(life)+' years';
+    }
+    $('o6').textContent=life?fmt(perClient*life):'-';
+    $('o6s').textContent=note;
+  }
+  ['cl','ch','mrr','pr','lt'].forEach(function(i){$(i).addEventListener('input',run)});
+  $('ltna').addEventListener('change',run);
+  run();
+})();
+</script>
+</body>
+</html>
